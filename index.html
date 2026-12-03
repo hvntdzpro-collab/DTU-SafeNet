@@ -56,13 +56,27 @@ footer{background:#0d213a;color:#cbd8e7;padding:28px 22px;text-align:center;font
 
 @media(max-width:850px){.hero{grid-template-columns:1fr;margin-top:38px}.modules{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr 1fr}nav .links{display:none}}
 @media(max-width:560px){.stats,.modules,.content-grid,.cards{grid-template-columns:1fr}.hero{gap:20px}.section-head{display:block}.hero-card{max-width:100%}}
+
+.risk-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+.risk-card{border:1px solid var(--line);background:#f7fafd;border-radius:13px;padding:15px;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.risk-card strong{display:block;color:var(--navy);margin:7px 0 4px}.risk-card span{font-size:12px;color:var(--muted)}
+.risk-card.active{border-color:var(--blue);background:#eaf4fc}
+.risk-detail{margin-top:14px;background:#f7fafd;border:1px solid var(--line);border-radius:13px;padding:18px}
+.profile-q{padding:14px 0;border-bottom:1px solid var(--line)}.profile-q strong{display:block;margin-bottom:9px}
+.profile-q label{display:block;padding:6px 0;font-size:14px;cursor:pointer}
+.profile-result{margin-top:17px;padding:18px;border-radius:13px;background:#eff8fc;border:1px solid #d8eaf5}
+.leaderboard{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.leaderboard th,.leaderboard td{padding:10px;border-bottom:1px solid var(--line);text-align:left}.leaderboard th{color:var(--muted);font-size:12px}
+.rank-form{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.rank-form input{min-width:180px;flex:1;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}
+@media(max-width:900px){.risk-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.risk-grid{grid-template-columns:1fr 1fr}.rank-form input{min-width:100%}}
+
 </style>
 </head>
 <body>
 <header>
 <nav>
   <div class="brand"><div class="logo">🛡️</div><div>DTU <span style="color:#9eeaf0">SAFENET</span><div style="font-size:10px;font-weight:400;color:#c5d9ea;letter-spacing:1px">THPT ĐẠI TỪ · CÔNG DÂN SỐ</div></div></div>
-  <div class="links"><a href="#safebot">SafeBot</a><a href="#modules">Chức năng</a><a href="#check">Kiểm chứng</a><a href="#quiz">Thử thách</a><a href="#support">Hỗ trợ</a></div>
+  <div class="links"><a href="#safebot">SafeBot</a><a href="#modules">Chức năng</a><a href="#riskmap">Bản đồ nguy cơ</a><a href="#check">SafeCheck</a><a href="#quiz">Đấu trường</a><a href="#profile">Hồ sơ cá nhân</a><a href="#support">Hỗ trợ</a></div>
 </nav>
 <div class="hero">
  <div><div class="eyebrow">Hiểu đúng · Kiểm chứng · Chia sẻ có trách nhiệm</div>
@@ -75,7 +89,7 @@ footer{background:#0d213a;color:#cbd8e7;padding:28px 22px;text-align:center;font
 </header>
 <main>
  <section class="section" id="safebot">
-  <div class="section-head"><div><h2>DTU SafeBot – Trợ lý an toàn số</h2><p>Xin chào bạn! 👋 Bạn có vấn đề gì cần mình hỗ trợ về an toàn trên không gian mạng không? Hãy nhập câu hỏi hoặc chọn một chủ đề bên dưới nhé.</p></div><span class="tag">BẢN DEMO TƯƠNG TÁC</span></div>
+  <div class="section-head"><div><h2>DTU SafeBot – Trợ lý an toàn số</h2><p>Xin chào bạn! 👋 Bạn có vấn đề gì cần mình hỗ trợ về an toàn trên không gian mạng không? Hãy nhập câu hỏi hoặc chọn một chủ đề bên dưới nhé.</p></div><span class="tag">HỖ TRỢ AN TOÀN SỐ</span></div>
   <div class="bot-wrap">
    <aside class="bot-side">
     <h3>Rất vui được hỗ trợ bạn!</h3>
@@ -90,7 +104,9 @@ footer{background:#0d213a;color:#cbd8e7;padding:28px 22px;text-align:center;font
    <div class="chat">
     <div class="chat-head"><div class="bot-avatar">🤖</div><div><strong>DTU SafeBot</strong><small>Trợ lý học tập về an toàn số</small></div><span style="margin-left:auto" class="tag">DEMO</span></div>
     <div class="chat-log" id="chatLog">
-     <div class="msg bot">Xin chào bạn! Mình là DTU SafeBot. 👋\n\nBạn có vấn đề gì cần mình hỗ trợ về an toàn trên không gian mạng không? Hãy nhập câu hỏi hoặc chọn một chủ đề gợi ý nhé. Mình sẽ cùng bạn phân tích tình huống và tìm cách xử lý an toàn.</div>
+     <div class="msg bot">Xin chào bạn! Mình là DTU SafeBot. 👋
+
+Bạn có vấn đề gì cần mình hỗ trợ về an toàn trên không gian mạng không? Hãy nhập câu hỏi hoặc chọn một chủ đề gợi ý nhé. Mình sẽ cùng bạn phân tích tình huống và tìm cách xử lý an toàn.</div>
      <div class="quick">
       <button onclick="quickAsk('Làm sao nhận biết một bài đăng có thể là tin giả?')">Cách nhận biết tin giả</button>
       <button onclick="quickAsk('Em bị người lạ nhắn tin xin thông tin cá nhân, em nên làm gì?')">Bảo vệ thông tin cá nhân</button>
@@ -104,21 +120,22 @@ footer{background:#0d213a;color:#cbd8e7;padding:28px 22px;text-align:center;font
     <div class="bot-note">Không nhập mật khẩu, số điện thoại, địa chỉ hoặc thông tin riêng tư. Nếu gặp nguy hiểm, hãy tìm người lớn đáng tin cậy.</div>
    </div>
   </div>
-  <div class="notice"><b>Lưu ý về phiên bản:</b> Chatbot hiện mô phỏng luồng hội thoại để trình diễn giao diện. Muốn AI tự phân tích câu hỏi mới, nhóm cần kết nối API qua máy chủ bảo mật; không đặt khóa API trong mã HTML công khai.</div>
- </section>
+  </section>
 
  <div class="stats">
-  <div class="stat"><strong>4</strong><span>Nhóm chức năng chính</span></div>
+  <div class="stat"><strong>7</strong><span>Không gian chức năng</span></div>
   <div class="stat"><strong>5 bước</strong><span>Kiểm tra trước khi chia sẻ</span></div>
   <div class="stat"><strong>100%</strong><span>Hướng đến học tập an toàn, có trách nhiệm</span></div>
  </div>
 
  <section class="section" id="modules">
-  <div class="section-head"><div><h2>Khám phá các chức năng</h2><p>Những công cụ thiết thực cho học sinh trong môi trường số.</p></div><span class="tag">BẢN DEMO</span></div>
+  <div class="section-head"><div><h2>Khám phá các chức năng</h2><p>Những công cụ thiết thực cho học sinh trong môi trường số.</p></div><span class="tag">CÔNG CỤ HỌC TẬP</span></div>
   <div class="modules">
    <div class="module"><div class="ico">📚</div><h3>Thư viện kiến thức</h3><p>Tìm hiểu về an toàn số, thông tin sai lệch và kỹ năng công dân số.</p><button onclick="document.getElementById('library').scrollIntoView()">Xem nội dung →</button></div>
-   <div class="module"><div class="ico">🔎</div><h3>Kiểm chứng thông tin</h3><p>Thực hành các bước đánh giá nguồn, bằng chứng và ngữ cảnh.</p><button onclick="document.getElementById('check').scrollIntoView()">Thực hành →</button></div>
-   <div class="module"><div class="ico">🎯</div><h3>Thử thách nhận thức</h3><p>Trả lời câu hỏi tình huống và xem giải thích sau mỗi lựa chọn.</p><button onclick="document.getElementById('quiz').scrollIntoView()">Bắt đầu →</button></div>
+   <div class="module"><div class="ico">🗺️</div><h3>Bản đồ nguy cơ mạng</h3><p>Khám phá 5 nhóm rủi ro, dấu hiệu nhận biết và cách phòng tránh.</p><button onclick="document.getElementById('riskmap').scrollIntoView()">Khám phá →</button></div>
+   <div class="module"><div class="ico">🔎</div><h3>SafeCheck – Kiểm chứng</h3><p>Thực hành các bước đánh giá nguồn, bằng chứng và ngữ cảnh.</p><button onclick="document.getElementById('check').scrollIntoView()">Thực hành →</button></div>
+   <div class="module"><div class="ico">🏆</div><h3>Đấu trường thử thách</h3><p>Trả lời câu hỏi tình huống, tích lũy điểm và xem bảng xếp hạng.</p><button onclick="document.getElementById('quiz').scrollIntoView()">Vào đấu trường →</button></div>
+   <div class="module"><div class="ico">🧑‍💻</div><h3>Hồ sơ an toàn cá nhân</h3><p>Đánh giá thói quen sử dụng Internet và nhận gợi ý cải thiện.</p><button onclick="document.getElementById('profile').scrollIntoView()">Đánh giá →</button></div>
    <div class="module"><div class="ico">🧭</div><h3>Góc hỗ trợ</h3><p>Biết cách lưu bằng chứng phù hợp, báo cáo nội dung và tìm người hỗ trợ.</p><button onclick="document.getElementById('support').scrollIntoView()">Tìm hiểu →</button></div>
   </div>
  </section>
@@ -130,6 +147,19 @@ footer{background:#0d213a;color:#cbd8e7;padding:28px 22px;text-align:center;font
    <div class="mini"><span class="tag">02 · KỸ NĂNG</span><h4>Nhận diện nội dung đáng ngờ</h4><p>Chú ý tiêu đề giật gân, nguồn không rõ, hình ảnh thiếu ngữ cảnh, số liệu không dẫn chứng hoặc lời kêu gọi chia sẻ gấp.</p></div>
    <div class="mini"><span class="tag">03 · ỨNG XỬ</span><h4>Trách nhiệm công dân số</h4><p>Trao đổi lịch sự, bảo vệ dữ liệu cá nhân, không phát tán nội dung chưa xác minh và chủ động tìm hỗ trợ khi gặp rủi ro.</p></div>
   </div>
+ </section>
+
+
+ <section class="section" id="riskmap">
+  <div class="section-head"><div><h2>Bản đồ nguy cơ mạng</h2><p>Chọn một nhóm nguy cơ để xem khái niệm, dấu hiệu, tình huống và cách xử lý.</p></div><span class="tag">5 NHÓM NGUY CƠ</span></div>
+  <div class="risk-grid">
+   <button class="risk-card active" onclick="showRisk(0,this)">📰<strong>Tin giả</strong><span>Thông tin sai lệch</span></button>
+   <button class="risk-card" onclick="showRisk(1,this)">🎣<strong>Lừa đảo</strong><span>Chiếm đoạt tài sản</span></button>
+   <button class="risk-card" onclick="showRisk(2,this)">🔐<strong>Lộ dữ liệu</strong><span>Thông tin cá nhân</span></button>
+   <button class="risk-card" onclick="showRisk(3,this)">💬<strong>Bắt nạt mạng</strong><span>Công kích trực tuyến</span></button>
+   <button class="risk-card" onclick="showRisk(4,this)">⚠️<strong>Nội dung độc hại</strong><span>Xuyên tạc, kích động</span></button>
+  </div>
+  <div class="risk-detail" id="riskDetail" aria-live="polite"></div>
  </section>
 
  <section class="section" id="check">
@@ -156,12 +186,28 @@ footer{background:#0d213a;color:#cbd8e7;padding:28px 22px;text-align:center;font
  </section>
 
  <section class="section" id="quiz">
-  <div class="section-head"><div><h2>Thử thách nhận thức</h2><p>Chọn cách xử lý phù hợp nhất trong từng tình huống.</p></div><span class="tag">3 CÂU HỎI</span></div>
+  <div class="section-head"><div><h2>Đấu trường thử thách</h2><p>Chọn cách xử lý phù hợp nhất trong từng tình huống.</p></div><span class="tag">ĐẤU TRƯỜNG</span></div>
   <div class="panel" id="quizbox">
    <div class="question"><strong>1. Bạn nhận được một bài đăng có tiêu đề gây sốc nhưng không ghi nguồn. Bạn nên làm gì?</strong><div class="answers"><button onclick="answer(this,false,'Chưa nên chia sẻ khi chưa có căn cứ.')">Chia sẻ ngay để mọi người cảnh giác.</button><button onclick="answer(this,true,'Đúng. Cần kiểm tra nguồn và đối chiếu trước khi chia sẻ.')">Kiểm tra nguồn và tìm thông tin đối chiếu.</button><button onclick="answer(this,false,'Lượt tương tác không chứng minh thông tin chính xác.')">Tin ngay vì bài viết có nhiều lượt thích.</button></div><div class="feedback"></div></div>
    <div class="question"><strong>2. Một hình ảnh được dùng để minh họa cho sự kiện vừa xảy ra. Điều gì cần kiểm tra?</strong><div class="answers"><button onclick="answer(this,true,'Đúng. Cần kiểm tra nguồn gốc, thời điểm và ngữ cảnh của hình ảnh.')">Nguồn gốc, thời điểm và ngữ cảnh của ảnh.</button><button onclick="answer(this,false,'Chất lượng ảnh không chứng minh ảnh phản ánh đúng sự kiện.')">Ảnh có độ phân giải cao hay không.</button><button onclick="answer(this,false,'Số lượt chia sẻ không xác nhận nguồn gốc ảnh.')">Ảnh đã được chia sẻ bao nhiêu lần.</button></div><div class="feedback"></div></div>
    <div class="question"><strong>3. Bạn thấy một bình luận có quan điểm trái với mình. Cách ứng xử phù hợp là gì?</strong><div class="answers"><button onclick="answer(this,false,'Công kích cá nhân không giúp làm rõ vấn đề.')">Dùng lời lẽ xúc phạm để phản bác.</button><button onclick="answer(this,true,'Đúng. Trao đổi dựa trên lập luận, bằng chứng và sự tôn trọng.')">Phản hồi lịch sự, tập trung vào lập luận và bằng chứng.</button><button onclick="answer(this,false,'Không nên tự động xem mọi quan điểm khác biệt là sai lệch.')">Báo cáo tài khoản chỉ vì họ không đồng ý với mình.</button></div><div class="feedback"></div></div>
    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px"><b id="score">Kết quả: 0/3 câu đúng</b><button class="btn" onclick="resetQuiz()">Làm lại</button></div>
+  <div class="notice"><b>Ghi điểm vào bảng xếp hạng</b><br>Hoàn thành thử thách, nhập tên hiển thị và lưu kết quả trên thiết bị này.</div>
+  <div class="rank-form"><input id="playerName" maxlength="24" placeholder="Tên hiển thị của bạn"><button class="btn" onclick="saveRank()">Lưu thành tích</button></div>
+  <h3 style="margin-top:22px">🏆 Bảng xếp hạng đấu trường</h3>
+  <div class="muted">Bảng xếp hạng được lưu trên trình duyệt hiện tại.</div>
+  <div id="leaderboardArea"></div>
+  </div>
+ </section>
+
+
+ <section class="section" id="profile">
+  <div class="section-head"><div><h2>Hồ sơ an toàn cá nhân</h2><p>Trả lời 10 câu hỏi về thói quen trực tuyến để xem mức độ nhận thức và gợi ý rèn luyện.</p></div><span class="tag">10 CÂU HỎI</span></div>
+  <div class="panel">
+   <div class="muted">Chọn phương án phù hợp nhất với cách bạn thường xử lý. Kết quả chỉ mang tính tự đánh giá, không phải chứng nhận năng lực.</div>
+   <div id="profileQuestions"></div>
+   <button class="btn" style="margin-top:17px" onclick="calculateProfile()">Xem hồ sơ của tôi</button>
+   <div id="profileResult" aria-live="polite"></div>
   </div>
  </section>
 
@@ -172,10 +218,6 @@ footer{background:#0d213a;color:#cbd8e7;padding:28px 22px;text-align:center;font
    <div class="panel"><h3>🤝 Nguyên tắc an toàn</h3><ul class="muted"><li>Không công khai mật khẩu, địa chỉ, số điện thoại hay dữ liệu riêng tư.</li><li>Không tự ý đăng lại hình ảnh/thông tin cá nhân của người khác.</li><li>Nếu có đe dọa hoặc quấy rối, hãy lưu lại thông tin cần thiết và báo người lớn hỗ trợ.</li><li>Không tự điều tra, đối đầu hoặc lan truyền cáo buộc chưa được xác minh.</li></ul></div>
   </div>
  </section>
-
-
-
- <section class="section"><div class="notice"><b>Lưu ý về bản demo:</b> DTU SafeNet hiện là mô hình minh họa giao diện và một số tương tác cơ bản. Nội dung cần được giáo viên/nhà trường rà soát, bổ sung nguồn tham khảo chính thống và thử nghiệm trước khi sử dụng chính thức.</div></section>
 </main>
 <footer>DTU SAFENET · THPT ĐẠI TỪ<br><span style="opacity:.75">Hiểu đúng thông tin · Ứng xử văn minh · Chủ động an toàn</span></footer>
 <div id="toast"></div>
@@ -207,19 +249,140 @@ function addMsg(text,who){
  const el=document.createElement('div');el.className='msg '+who;el.textContent=text;log.appendChild(el);log.scrollTop=log.scrollHeight;
 }
 function sendBot(){
- const input=document.getElementById('botInput');const q=input.value.trim();if(!q)return;
- addMsg(q,'user');input.value='';
- const lower=q.toLowerCase();
- let reply='Mình có thể gợi ý bạn xử lý theo các bước sau:\\n\\n1. Bình tĩnh và chưa vội chia sẻ, bình luận hoặc làm theo yêu cầu trong nội dung đó.\\n2. Xác định nguồn đăng, thời điểm, người/tổ chức chịu trách nhiệm và bằng chứng được đưa ra.\\n3. Đối chiếu với nguồn đáng tin cậy, độc lập; đọc đầy đủ ngữ cảnh thay vì chỉ xem tiêu đề hoặc ảnh chụp.\\n4. Nếu nội dung có dấu hiệu vi phạm, hãy dùng công cụ báo cáo của nền tảng và trao đổi với giáo viên hoặc người lớn đáng tin cậy.\\n\\nMình chưa thể xác minh sự việc cụ thể chỉ từ mô tả ngắn. Bạn có thể cung cấp thêm bối cảnh không chứa thông tin cá nhân để được hướng dẫn sát hơn.';
- if(lower.includes('lừa')||lower.includes('mật khẩu')||lower.includes('mã otp')||lower.includes('chuyển tiền')){
- reply='Đây có thể là tình huống có rủi ro lừa đảo. Bạn nên:\\n\\n1. Không bấm liên kết lạ, không tải tệp không rõ nguồn và không cung cấp mật khẩu/mã OTP.\\n2. Không chuyển tiền theo yêu cầu bất ngờ, kể cả khi người nhắn tự nhận là người quen. Hãy xác minh qua một kênh khác.\\n3. Chặn và báo cáo tài khoản đáng ngờ trên nền tảng.\\n4. Nếu đã cung cấp thông tin hoặc phát sinh giao dịch, báo ngay cho cha mẹ/người giám hộ và ngân hàng hoặc đơn vị liên quan.\\n\\nĐừng gửi mật khẩu, mã OTP hay số tài khoản vào chatbot nhé.';
- } else if(lower.includes('bắt nạt')||lower.includes('xúc phạm')||lower.includes('đe dọa')||lower.includes('quấy rối')){
- reply='Bạn không cần tự xử lý một mình. Có thể làm theo các bước:\\n\\n1. Không đáp trả bằng lời lẽ xúc phạm hoặc phát tán nội dung riêng tư của người khác.\\n2. Lưu lại thông tin liên quan một cách an toàn (đường dẫn, thời gian, ảnh chụp màn hình nếu phù hợp).\\n3. Sử dụng chức năng chặn/báo cáo của nền tảng.\\n4. Chia sẻ với cha mẹ, giáo viên chủ nhiệm hoặc người lớn đáng tin cậy. Nếu có đe dọa an toàn ngoài đời, hãy tìm trợ giúp trực tiếp ngay.';
- } else if(lower.includes('tin giả')||lower.includes('sai lệch')||lower.includes('kiểm chứng')||lower.includes('xuyên tạc')){
- reply='Để đánh giá nội dung, hãy kiểm tra:\\n\\n1. Nguồn: Ai đăng? Có cơ quan/tác giả chịu trách nhiệm không?\\n2. Thời gian: Nội dung có cũ hoặc bị chia sẻ lại sai bối cảnh không?\\n3. Bằng chứng: Có tài liệu, dữ liệu hoặc trích dẫn kiểm tra được không?\\n4. Đối chiếu: Nguồn đáng tin cậy độc lập có xác nhận không?\\n5. Ngữ cảnh: Ảnh, video, câu trích dẫn có bị cắt ghép hoặc tách khỏi bối cảnh không?\\n\\nChưa đủ bằng chứng thì chưa nên chia sẻ. Không nên kết luận một quan điểm là sai lệch chỉ vì nó khác với ý kiến của mình.';
- }
- setTimeout(()=>addMsg(reply+'\\n\\n— Phản hồi minh họa của bản demo DTU SafeBot. Phiên bản này chưa kết nối mô hình AI.', 'bot'),250);
+  const input=document.getElementById('botInput');
+  const q=input.value.trim();
+  if(!q)return;
+  addMsg(q,'user'); input.value='';
+  const lower=q.toLowerCase();
+  let reply='Mình gợi ý bạn bắt đầu bằng cách xác định điều gì đang xảy ra, kiểm tra nguồn thông tin và cân nhắc hậu quả trước khi hành động. Nếu chưa chắc chắn, đừng vội chia sẻ hoặc làm theo yêu cầu. Bạn có thể kể thêm tình huống (không kèm dữ liệu riêng tư) để mình hướng dẫn sát hơn.';
+  if(/lừa|mật khẩu|otp|chuyển tiền|trúng thưởng|đường link|liên kết|tài khoản bị khóa/.test(lower)){
+    const replies=[
+`Có vài dấu hiệu bạn nên kiểm tra ngay:
+• Người gửi tạo cảm giác khẩn cấp, thúc ép bạn chuyển tiền hoặc xác nhận tài khoản.
+• Đường dẫn có tên miền lạ, sai chính tả hoặc không trùng với trang chính thức.
+• Họ yêu cầu mật khẩu, mã OTP hay thông tin ngân hàng.
+
+Cách an toàn: không bấm link, không cung cấp mã xác thực và tự liên hệ tổ chức qua kênh chính thức. Nếu đã làm theo, hãy báo người lớn tin cậy và liên hệ ngân hàng/nền tảng càng sớm càng tốt.`,
+`Mình khuyên bạn tạm dừng thao tác nhé. Hãy kiểm tra người nhắn bằng một kênh khác, đặc biệt nếu họ tự nhận là bạn bè, nhân viên giao hàng hay cơ quan chức năng. Không có lý do chính đáng nào để gửi mã OTP hoặc mật khẩu cho người khác. Bạn cũng có thể chặn và báo cáo tài khoản đáng ngờ.`,
+`Đừng để lời hứa nhận quà hoặc cảnh báo khóa tài khoản khiến bạn quyết định vội. Hãy mở ứng dụng/trang chính thức bằng cách tự nhập địa chỉ, không đi theo liên kết trong tin nhắn. Nếu có giao dịch bất thường, nhờ cha mẹ/người giám hộ hỗ trợ liên hệ ngân hàng ngay.`
+    ];
+    reply=replies[Math.floor(Math.random()*replies.length)];
+  } else if(/bắt nạt|xúc phạm|đe dọa|quấy rối|bôi nhọ|miệt thị/.test(lower)){
+    const replies=[
+`Mình rất tiếc nếu bạn đang gặp chuyện này. Bạn không phải tự giải quyết một mình:
+• Đừng đáp trả bằng lời xúc phạm hoặc đăng thông tin riêng tư của người khác.
+• Lưu lại bằng chứng cần thiết như đường dẫn, thời gian và ảnh chụp màn hình.
+• Chặn/báo cáo tài khoản nếu phù hợp.
+• Nói với cha mẹ, giáo viên hoặc người lớn mà bạn tin tưởng.
+
+Nếu có lời đe dọa khiến bạn không an toàn ngoài đời, hãy tìm người lớn hỗ trợ trực tiếp ngay.`,
+`Điều quan trọng trước tiên là bảo vệ bạn, không phải tranh cãi để thắng. Hãy rời khỏi cuộc trò chuyện nếu cần, lưu bằng chứng an toàn và nhờ giáo viên hoặc người thân can thiệp. Đừng tự ý phát tán lại hình ảnh hay tin nhắn nhạy cảm, vì điều đó có thể khiến tổn thương lan rộng hơn.`,
+`Bạn có thể sử dụng chức năng báo cáo của nền tảng và thiết lập quyền riêng tư để hạn chế người lạ liên hệ. Nếu sự việc xảy ra trong lớp/trường, hãy trao đổi với giáo viên chủ nhiệm hoặc bộ phận hỗ trợ học sinh. Việc nhờ giúp đỡ là hoàn toàn chính đáng.`
+    ];
+    reply=replies[Math.floor(Math.random()*replies.length)];
+  } else if(/tin giả|sai lệch|kiểm chứng|xuyên tạc|hình ảnh|video|nguồn tin|bài đăng/.test(lower)){
+    const replies=[
+`Để kiểm tra bài đăng, bạn thử đi theo 5 bước:
+1. Xem ai là người đăng và họ có chịu trách nhiệm về nội dung không.
+2. Kiểm tra ngày đăng, vì thông tin cũ có thể bị chia sẻ lại.
+3. Tìm bằng chứng gốc: văn bản, dữ liệu, phát ngôn hoặc tài liệu.
+4. Đối chiếu với ít nhất một nguồn độc lập, đáng tin cậy.
+5. Đọc toàn bộ ngữ cảnh, nhất là với ảnh và video.
+
+Chưa đủ căn cứ thì hãy tạm dừng chia sẻ.`,
+`Một bài viết có nhiều lượt thích chưa chắc đã đúng. Bạn nên tìm nguồn ban đầu, kiểm tra thời điểm và xem các nguồn đáng tin cậy khác có xác nhận hay không. Với hình ảnh, hãy chú ý khả năng ảnh cũ bị dùng cho sự kiện mới hoặc bị cắt khỏi ngữ cảnh.`,
+`Hãy tách nội dung thành hai phần: dữ kiện có thể kiểm tra và ý kiến của người viết. Sau đó tìm tài liệu gốc hoặc thông tin từ cơ quan/tổ chức có trách nhiệm. Cũng cần tránh kết luận một quan điểm là sai chỉ vì nó khác với suy nghĩ của mình.`
+    ];
+    reply=replies[Math.floor(Math.random()*replies.length)];
+  } else if(/thông tin cá nhân|địa chỉ|số điện thoại|riêng tư|quyền riêng tư|đăng ảnh/.test(lower)){
+    const replies=[
+`Bạn nên giới hạn thông tin công khai ở mức cần thiết:
+• Không đăng mật khẩu, OTP, địa chỉ nhà, lịch trình hoặc giấy tờ cá nhân.
+• Kiểm tra quyền riêng tư của tài khoản và danh sách người xem.
+• Xin phép trước khi đăng ảnh/thông tin của người khác.
+• Dùng mật khẩu mạnh, khác nhau cho các tài khoản và bật xác thực hai bước khi có thể.`,
+`Trước khi đăng một nội dung, hãy tự hỏi: Người lạ có thể dùng thông tin này để tìm, giả danh hoặc làm phiền mình không? Nếu câu trả lời là có, hãy cân nhắc ẩn, xóa chi tiết nhận dạng hoặc chỉ chia sẻ với nhóm người đáng tin cậy. Đừng gửi giấy tờ hay mã xác thực qua tin nhắn.`,
+`Một cách đơn giản là rà soát hồ sơ cá nhân: ai xem được bài đăng, ứng dụng nào có quyền truy cập, và bạn đang công khai những dữ liệu nào. Thu hồi quyền không cần thiết và bật bảo mật đăng nhập sẽ giúp giảm rủi ro.`
+    ];
+    reply=replies[Math.floor(Math.random()*replies.length)];
+  } else if(/nội dung độc hại|kích động|cực đoan|bạo lực|thù ghét|xuyên tạc/.test(lower)){
+    reply=`Khi gặp nội dung có dấu hiệu kích động thù ghét, bạo lực hoặc xuyên tạc:
+• Đọc kỹ ngữ cảnh và kiểm tra nguồn phát tán.
+• Không bình luận hay chia sẻ để khuếch đại nội dung.
+• Dùng công cụ báo cáo nếu nội dung vi phạm quy định nền tảng.
+• Trao đổi với giáo viên/người lớn nếu nội dung khiến bạn lo lắng hoặc nhắm vào một cá nhân, nhóm người.
+
+Hãy đánh giá bằng chứng và tránh công kích người khác.`;
+  } else {
+    const replies=[
+`Mình có thể cùng bạn xem xét vấn đề theo hướng an toàn. Trước hết, hãy mô tả sự việc, nơi bạn gặp nội dung đó và điều khiến bạn băn khoăn. Nhớ bỏ tên thật, số điện thoại, địa chỉ, mật khẩu và các thông tin riêng tư nhé.`,
+`Một nguyên tắc hữu ích là “dừng lại – kiểm tra – lựa chọn”. Đừng vội nhấn vào liên kết, gửi dữ liệu hay chia sẻ nội dung khi chưa rõ nguồn. Nếu liên quan đến an toàn cá nhân, hãy tìm người lớn đáng tin cậy hỗ trợ.`,
+`Bạn thử cho mình biết vấn đề thuộc nhóm nào: tin giả, lừa đảo, bảo vệ thông tin cá nhân, bắt nạt trực tuyến hay nội dung độc hại? Mình sẽ gợi ý các bước phù hợp hơn với tình huống của bạn.`
+    ];
+    reply=replies[Math.floor(Math.random()*replies.length)];
+  }
+  addMsg(reply,'bot');
 }
+
+
+const riskData=[
+ {title:'Tin giả và thông tin sai lệch',definition:'Thông tin sai, thiếu căn cứ hoặc bị đặt sai ngữ cảnh khiến người đọc hiểu không chính xác về một sự việc.',signs:'Tiêu đề giật gân; không nêu nguồn; số liệu không dẫn chứng; ảnh/video cũ được gắn với sự kiện mới.',example:'Một bài đăng chia sẻ lại hình ảnh từ nhiều năm trước nhưng chú thích rằng đó là sự kiện vừa xảy ra.',action:'Tìm nguồn ban đầu, kiểm tra ngày đăng, đối chiếu nguồn độc lập và chưa chia sẻ khi chưa đủ bằng chứng.'},
+ {title:'Lừa đảo trực tuyến',definition:'Hành vi dùng thông tin giả mạo hoặc thủ đoạn thao túng để lấy tiền, tài khoản hay dữ liệu của người khác.',signs:'Thúc ép chuyển tiền; hứa nhận thưởng bất thường; yêu cầu OTP/mật khẩu; đường dẫn hoặc tài khoản giả mạo.',example:'Tin nhắn tự nhận là nhân viên giao hàng yêu cầu bấm link và nhập thông tin ngân hàng để nhận bưu phẩm.',action:'Không bấm link, không gửi mã xác thực; xác minh qua kênh chính thức, chặn/báo cáo và nhờ người lớn hỗ trợ.'},
+ {title:'Đánh cắp thông tin cá nhân',definition:'Thu thập hoặc sử dụng trái phép dữ liệu nhận dạng, tài khoản hay thông tin riêng tư của một người.',signs:'Người lạ hỏi địa chỉ, lịch trình, giấy tờ; ứng dụng đòi quyền truy cập không cần thiết; tài khoản có đăng nhập lạ.',example:'Một người mới quen trên mạng đề nghị gửi ảnh thẻ học sinh hoặc mã xác thực để “xác minh danh tính”.',action:'Không cung cấp dữ liệu; rà soát cài đặt riêng tư, đổi mật khẩu nếu nghi bị lộ và báo người lớn đáng tin cậy.'},
+ {title:'Bắt nạt và công kích trên mạng',definition:'Hành vi xúc phạm, đe dọa, bêu xấu, cô lập hoặc phát tán nội dung nhằm làm tổn thương người khác trên môi trường số.',signs:'Bình luận miệt thị lặp lại; đe dọa; lập nhóm chế giễu; chia sẻ ảnh/tin nhắn riêng tư khi chưa được phép.',example:'Một nhóm học sinh liên tục đăng lời chế giễu và chia sẻ ảnh riêng tư của bạn cùng lớp.',action:'Không đáp trả bằng công kích; lưu bằng chứng an toàn, chặn/báo cáo và trao đổi với cha mẹ hoặc giáo viên.'},
+ {title:'Nội dung độc hại, xuyên tạc và kích động',definition:'Nội dung cổ súy bạo lực, thù ghét hoặc bóp méo thông tin, có thể gây tổn hại và kích động hành vi nguy hiểm.',signs:'Kêu gọi tấn công/quấy rối; ngôn từ thù ghét; cắt ghép phát ngôn; khuyến khích hành vi nguy hiểm.',example:'Một bài đăng cắt một câu nói khỏi ngữ cảnh để kích động người xem công kích một cá nhân.',action:'Kiểm tra toàn bộ ngữ cảnh, không khuếch đại nội dung, báo cáo khi vi phạm và tìm người lớn hỗ trợ nếu có nguy cơ.'}
+];
+function showRisk(index,button){
+ document.querySelectorAll('.risk-card').forEach(x=>x.classList.remove('active'));
+ if(button)button.classList.add('active');
+ const r=riskData[index];
+ document.getElementById('riskDetail').innerHTML=`<span class="tag">NHÓM NGUY CƠ 0${index+1}</span><h3>${r.title}</h3><p><b>Khái niệm:</b> ${r.definition}</p><p><b>Dấu hiệu nhận biết:</b> ${r.signs}</p><p><b>Tình huống minh họa:</b> ${r.example}</p><div class="notice"><b>Cách phòng tránh và xử lý:</b> ${r.action}</div>`;
+}
+showRisk(0,document.querySelector('.risk-card'));
+
+const profileData=[
+ {q:'Khi nhận được đường link lạ qua tin nhắn, bạn thường làm gì?',a:['Mở ngay để xem nội dung','Kiểm tra người gửi và địa chỉ liên kết trước','Chuyển tiếp cho bạn bè hỏi thử'],correct:1,cat:'scam'},
+ {q:'Một bài viết gây sốc nhưng không ghi nguồn xuất hiện trên mạng. Bạn sẽ:',a:['Chia sẻ ngay để cảnh báo','Tin nếu có nhiều lượt thích','Tìm nguồn gốc và đối chiếu thông tin'],correct:2,cat:'fake'},
+ {q:'Bạn có chia sẻ mật khẩu hoặc mã OTP với người khác không?',a:['Không, kể cả người tự xưng là nhân viên hỗ trợ','Chỉ chia sẻ với người quen','Chia sẻ nếu họ nói tài khoản đang gặp lỗi'],correct:0,cat:'privacy'},
+ {q:'Trước khi đăng ảnh có mặt bạn bè, bạn nên:',a:['Đăng luôn vì ảnh do mình chụp','Hỏi ý kiến người xuất hiện trong ảnh','Gắn thẻ tất cả mọi người'],correct:1,cat:'privacy'},
+ {q:'Nếu bị bình luận xúc phạm lặp lại, bạn nên:',a:['Đăng thông tin riêng tư của người đó','Lưu bằng chứng, chặn/báo cáo và tìm người hỗ trợ','Đáp trả bằng lời lẽ nặng nề'],correct:1,cat:'behavior'},
+ {q:'Khi tranh luận trên mạng, cách phù hợp là:',a:['Tập trung vào lập luận, bằng chứng và tôn trọng','Công kích cá nhân để thắng','Kêu gọi người khác vào tấn công'],correct:0,cat:'behavior'},
+ {q:'Một người lạ hứa tặng quà và yêu cầu phí nhận thưởng. Bạn sẽ:',a:['Chuyển khoản ngay','Gửi thông tin cá nhân để xác minh','Không chuyển tiền, kiểm tra và báo người lớn'],correct:2,cat:'scam'},
+ {q:'Bạn thấy video được cho là quay tại một sự kiện mới. Bạn nên:',a:['Kiểm tra ngày, nguồn gốc và ngữ cảnh video','Tin ngay vì video có hình ảnh rõ','Chia sẻ nếu người đăng là bạn bè'],correct:0,cat:'fake'},
+ {q:'Bạn thường đặt quyền riêng tư tài khoản như thế nào?',a:['Để công khai mọi thông tin','Rà soát người xem và chỉ chia sẻ dữ liệu cần thiết','Không quan tâm cài đặt'],correct:1,cat:'privacy'},
+ {q:'Nếu gặp nội dung kích động thù ghét hoặc bạo lực, bạn nên:',a:['Chia sẻ để nhiều người cùng xem','Bình luận cổ vũ','Không khuếch đại, báo cáo nếu vi phạm và tìm hỗ trợ khi cần'],correct:2,cat:'behavior'}
+];
+function renderProfile(){
+ const host=document.getElementById('profileQuestions');
+ host.innerHTML=profileData.map((q,i)=>`<div class="profile-q"><strong>${i+1}. ${q.q}</strong>${q.a.map((a,j)=>`<label><input type="radio" name="pq${i}" value="${j}"> ${a}</label>`).join('')}</div>`).join('');
+}
+renderProfile();
+function calculateProfile(){
+ let total=0,answered=0;const cats={fake:{label:'Nhận diện tin giả',score:0,count:0},scam:{label:'Nhận diện lừa đảo',score:0,count:0},privacy:{label:'Bảo vệ thông tin cá nhân',score:0,count:0},behavior:{label:'Ứng xử trên mạng',score:0,count:0}};
+ profileData.forEach((q,i)=>{const chosen=document.querySelector(`input[name="pq${i}"]:checked`);if(chosen){answered++;const ok=Number(chosen.value)===q.correct;if(ok)total++;cats[q.cat].count++;if(ok)cats[q.cat].score++;}});
+ if(answered<10){document.getElementById('profileResult').innerHTML=`<div class="notice">Bạn mới trả lời ${answered}/10 câu. Hãy hoàn thành tất cả câu hỏi để xem hồ sơ nhé.</div>`;return;}
+ const percent=total*10;const level=total>=9?'Rất tốt':total>=7?'Nhận thức tốt':total>=5?'Đang hình thành':'Cần rèn luyện thêm';
+ const rows=Object.values(cats).map(c=>`<li>${c.label}: <b>${c.score===2?'Tốt':c.score===1?'Khá':'Cần cải thiện'}</b></li>`).join('');
+ let advice=[];Object.entries(cats).forEach(([key,c])=>{if(c.score<2){if(key==='fake')advice.push('Luyện kiểm tra nguồn, thời điểm và đối chiếu thông tin trước khi chia sẻ.');if(key==='scam')advice.push('Tìm hiểu dấu hiệu giả mạo, liên kết lạ và thủ đoạn yêu cầu OTP/chuyển tiền.');if(key==='privacy')advice.push('Rà soát quyền riêng tư và hạn chế công khai dữ liệu cá nhân.');if(key==='behavior')advice.push('Rèn luyện cách phản hồi tôn trọng và tìm hỗ trợ khi bị quấy rối.');}});
+ document.getElementById('profileResult').innerHTML=`<div class="profile-result"><span class="tag">HỒ SƠ AN TOÀN CÁ NHÂN</span><h2 style="font-size:36px;color:var(--blue);margin:8px 0">${total}/10</h2><h3>${level}</h3><p>Đánh giá kỹ năng:</p><ul>${rows}</ul><p><b>Gợi ý tiếp theo:</b></p><ul>${advice.length?advice.map(x=>`<li>${x}</li>`).join(''):'<li>Tiếp tục duy trì thói quen kiểm chứng, bảo vệ dữ liệu và ứng xử văn minh.</li>'}</ul><button class="btn" onclick="renderProfile();document.getElementById('profileResult').innerHTML='';">Làm lại đánh giá</button></div>`;
+}
+function getRanks(){try{return JSON.parse(localStorage.getItem('dtuSafeNetRanks')||'[]')}catch(e){return[]}}
+function renderRanks(){
+ const ranks=getRanks().sort((a,b)=>b.score-a.score||a.time-b.time).slice(0,10);
+ const host=document.getElementById('leaderboardArea');
+ if(!ranks.length){host.innerHTML='<p class="muted">Chưa có thành tích nào. Hãy là người đầu tiên ghi tên trên bảng xếp hạng!</p>';return;}
+ host.innerHTML=`<table class="leaderboard"><thead><tr><th>Hạng</th><th>Người chơi</th><th>Điểm</th></tr></thead><tbody>${ranks.map((r,i)=>`<tr><td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td><td>${escapeHTML(r.name)}</td><td><b>${r.score}/3</b></td></tr>`).join('')}</tbody></table>`;
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function saveRank(){
+ if(answered<3){alert('Bạn hãy hoàn thành cả 3 câu hỏi trước khi lưu thành tích nhé.');return;}
+ const name=document.getElementById('playerName').value.trim();
+ if(!name){alert('Hãy nhập tên hiển thị trước khi lưu.');return;}
+ const ranks=getRanks();ranks.push({name:name.slice(0,24),score:correct,time:Date.now()});
+ localStorage.setItem('dtuSafeNetRanks',JSON.stringify(ranks.slice(-100)));
+ renderRanks();document.getElementById('playerName').value='';
+}
+renderRanks();
 
 </script>
 </body>
