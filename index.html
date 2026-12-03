@@ -31,6 +31,28 @@ main{max-width:1160px;margin:-28px auto 70px;padding:0 22px}
 footer{background:#0d213a;color:#cbd8e7;padding:28px 22px;text-align:center;font-size:13px}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#102746;color:white;padding:11px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s}#toast.show{opacity:1}
 
+#safebot{padding-top:25px}
+#safebot .section-head h2{font-size:30px}
+.bot-wrap{display:grid;grid-template-columns:260px 1fr;gap:15px}
+.bot-side{background:#102746;color:#eaf4ff;border-radius:16px;padding:19px}
+.bot-side h3{color:white;margin:0 0 8px}.bot-side p{font-size:13px;color:#c4d7e8}
+.topic{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 11px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff0c;color:#eaf4ff;cursor:pointer}
+.topic:hover,.topic.active{background:#ffffff20;border-color:#7dd3fc}
+.chat{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-height:520px}
+.chat-head{padding:16px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}
+.bot-avatar{width:39px;height:39px;border-radius:12px;background:#e5f5fb;display:grid;place-items:center;font-size:20px}
+.chat-head strong{color:var(--navy)}.chat-head small{display:block;color:var(--muted)}
+.chat-log{padding:18px;flex:1;overflow:auto;max-height:430px;background:#fbfdff}
+.msg{max-width:88%;padding:12px 14px;border-radius:13px;margin:0 0 12px;font-size:14px;white-space:pre-wrap}
+.msg.bot{background:#edf5fb;border:1px solid #dfebf5;border-top-left-radius:4px}
+.msg.user{background:#1769aa;color:white;margin-left:auto;border-top-right-radius:4px}
+.chat-compose{padding:13px;border-top:1px solid var(--line);display:flex;gap:9px}
+.chat-compose textarea{resize:vertical;min-height:45px;max-height:120px;flex:1;border:1px solid #d5e1ec;border-radius:10px;padding:12px;font:14px Arial;outline:none}
+.chat-compose textarea:focus{border-color:#3c8dc5}
+.chat-compose button{border:0;border-radius:10px;background:#1769aa;color:white;padding:0 17px;font-weight:700;cursor:pointer}
+.bot-note{font-size:12px;color:var(--muted);padding:0 15px 13px}
+.quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.quick button{border:1px solid #cfe0ee;background:white;border-radius:20px;padding:7px 10px;color:#14558c;font-size:12px;cursor:pointer}
+@media(max-width:760px){.bot-wrap{grid-template-columns:1fr}.bot-side{padding:15px}.topic{display:inline-block;width:auto;margin:4px 3px 4px 0}.chat{min-height:480px}.msg{max-width:96%}}
 
 @media(max-width:850px){.hero{grid-template-columns:1fr;margin-top:38px}.modules{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr 1fr}nav .links{display:none}}
 @media(max-width:560px){.stats,.modules,.content-grid,.cards{grid-template-columns:1fr}.hero{gap:20px}.section-head{display:block}.hero-card{max-width:100%}}
@@ -40,7 +62,7 @@ footer{background:#0d213a;color:#cbd8e7;padding:28px 22px;text-align:center;font
 <header>
 <nav>
   <div class="brand"><div class="logo">🛡️</div><div>DTU <span style="color:#9eeaf0">SAFENET</span><div style="font-size:10px;font-weight:400;color:#c5d9ea;letter-spacing:1px">THPT ĐẠI TỪ · CÔNG DÂN SỐ</div></div></div>
-  <div class="links"><a href="#modules">Chức năng</a><a href="#check">Kiểm chứng</a><a href="#quiz">Thử thách</a><a href="#support">Hỗ trợ</a></div>
+  <div class="links"><a href="#safebot">SafeBot</a><a href="#modules">Chức năng</a><a href="#check">Kiểm chứng</a><a href="#quiz">Thử thách</a><a href="#support">Hỗ trợ</a></div>
 </nav>
 <div class="hero">
  <div><div class="eyebrow">Hiểu đúng · Kiểm chứng · Chia sẻ có trách nhiệm</div>
@@ -52,7 +74,40 @@ footer{background:#0d213a;color:#cbd8e7;padding:28px 22px;text-align:center;font
 </div>
 </header>
 <main>
-<div class="stats">
+ <section class="section" id="safebot">
+  <div class="section-head"><div><h2>DTU SafeBot – Trợ lý an toàn số</h2><p>Xin chào bạn! 👋 Bạn có vấn đề gì cần mình hỗ trợ về an toàn trên không gian mạng không? Hãy nhập câu hỏi hoặc chọn một chủ đề bên dưới nhé.</p></div><span class="tag">BẢN DEMO TƯƠNG TÁC</span></div>
+  <div class="bot-wrap">
+   <aside class="bot-side">
+    <h3>Rất vui được hỗ trợ bạn!</h3>
+    <p>Chọn một chủ đề bạn quan tâm, hoặc tự mô tả tình huống của mình trong khung chat.</p>
+    <button class="topic active" onclick="pickTopic(this,'Tin giả và thông tin sai lệch')">📰 Tin giả và thông tin sai lệch</button>
+    <button class="topic" onclick="pickTopic(this,'Nội dung xuyên tạc, kích động')">🧭 Nội dung xuyên tạc, kích động</button>
+    <button class="topic" onclick="pickTopic(this,'Lừa đảo trên mạng')">🔐 Lừa đảo trên mạng</button>
+    <button class="topic" onclick="pickTopic(this,'Bắt nạt và công kích trực tuyến')">💬 Bắt nạt, công kích trực tuyến</button>
+    <button class="topic" onclick="pickTopic(this,'Bảo vệ thông tin cá nhân')">🛡️ Bảo vệ thông tin cá nhân</button>
+    <div class="notice" style="background:#ffffff12;border-color:#67d4df;color:#e8f7ff"><b>Nguyên tắc:</b> Bình tĩnh, kiểm chứng, tôn trọng và tìm hỗ trợ khi cần.</div>
+   </aside>
+   <div class="chat">
+    <div class="chat-head"><div class="bot-avatar">🤖</div><div><strong>DTU SafeBot</strong><small>Trợ lý học tập về an toàn số</small></div><span style="margin-left:auto" class="tag">DEMO</span></div>
+    <div class="chat-log" id="chatLog">
+     <div class="msg bot">Xin chào bạn! Mình là DTU SafeBot. 👋\n\nBạn có vấn đề gì cần mình hỗ trợ về an toàn trên không gian mạng không? Hãy nhập câu hỏi hoặc chọn một chủ đề gợi ý nhé. Mình sẽ cùng bạn phân tích tình huống và tìm cách xử lý an toàn.</div>
+     <div class="quick">
+      <button onclick="quickAsk('Làm sao nhận biết một bài đăng có thể là tin giả?')">Cách nhận biết tin giả</button>
+      <button onclick="quickAsk('Em bị người lạ nhắn tin xin thông tin cá nhân, em nên làm gì?')">Bảo vệ thông tin cá nhân</button>
+      <button onclick="quickAsk('Em thấy một nội dung gây tranh cãi, làm sao kiểm chứng?')">Kiểm chứng nội dung</button>
+     </div>
+    </div>
+    <div class="chat-compose">
+     <textarea id="botInput" placeholder="Nhập câu hỏi hoặc tình huống của bạn..." aria-label="Nhập câu hỏi"></textarea>
+     <button onclick="sendBot()">Gửi ➤</button>
+    </div>
+    <div class="bot-note">Không nhập mật khẩu, số điện thoại, địa chỉ hoặc thông tin riêng tư. Nếu gặp nguy hiểm, hãy tìm người lớn đáng tin cậy.</div>
+   </div>
+  </div>
+  <div class="notice"><b>Lưu ý về phiên bản:</b> Chatbot hiện mô phỏng luồng hội thoại để trình diễn giao diện. Muốn AI tự phân tích câu hỏi mới, nhóm cần kết nối API qua máy chủ bảo mật; không đặt khóa API trong mã HTML công khai.</div>
+ </section>
+
+ <div class="stats">
   <div class="stat"><strong>4</strong><span>Nhóm chức năng chính</span></div>
   <div class="stat"><strong>5 bước</strong><span>Kiểm tra trước khi chia sẻ</span></div>
   <div class="stat"><strong>100%</strong><span>Hướng đến học tập an toàn, có trách nhiệm</span></div>
@@ -138,6 +193,33 @@ function answer(btn,ok,msg){
 }
 function resetQuiz(){correct=0;answered=0;document.querySelectorAll('.question').forEach(q=>{delete q.dataset.done;q.querySelectorAll('button').forEach(b=>{b.disabled=false;b.classList.remove('selected')});q.querySelector('.feedback').textContent=''});document.getElementById('score').textContent='Kết quả: 0/3 câu đúng';}
 
+let selectedTopic='Tin giả và thông tin sai lệch';
+function pickTopic(btn,topic){
+ selectedTopic=topic;
+ document.querySelectorAll('.topic').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+ document.getElementById('botInput').value='Em muốn được tư vấn về: '+topic+'. Em nên chú ý điều gì và xử lý như thế nào?';
+ document.getElementById('botInput').focus();
+}
+function quickAsk(q){document.getElementById('botInput').value=q;sendBot();}
+function addMsg(text,who){
+ const log=document.getElementById('chatLog');
+ const el=document.createElement('div');el.className='msg '+who;el.textContent=text;log.appendChild(el);log.scrollTop=log.scrollHeight;
+}
+function sendBot(){
+ const input=document.getElementById('botInput');const q=input.value.trim();if(!q)return;
+ addMsg(q,'user');input.value='';
+ const lower=q.toLowerCase();
+ let reply='Mình có thể gợi ý bạn xử lý theo các bước sau:\\n\\n1. Bình tĩnh và chưa vội chia sẻ, bình luận hoặc làm theo yêu cầu trong nội dung đó.\\n2. Xác định nguồn đăng, thời điểm, người/tổ chức chịu trách nhiệm và bằng chứng được đưa ra.\\n3. Đối chiếu với nguồn đáng tin cậy, độc lập; đọc đầy đủ ngữ cảnh thay vì chỉ xem tiêu đề hoặc ảnh chụp.\\n4. Nếu nội dung có dấu hiệu vi phạm, hãy dùng công cụ báo cáo của nền tảng và trao đổi với giáo viên hoặc người lớn đáng tin cậy.\\n\\nMình chưa thể xác minh sự việc cụ thể chỉ từ mô tả ngắn. Bạn có thể cung cấp thêm bối cảnh không chứa thông tin cá nhân để được hướng dẫn sát hơn.';
+ if(lower.includes('lừa')||lower.includes('mật khẩu')||lower.includes('mã otp')||lower.includes('chuyển tiền')){
+ reply='Đây có thể là tình huống có rủi ro lừa đảo. Bạn nên:\\n\\n1. Không bấm liên kết lạ, không tải tệp không rõ nguồn và không cung cấp mật khẩu/mã OTP.\\n2. Không chuyển tiền theo yêu cầu bất ngờ, kể cả khi người nhắn tự nhận là người quen. Hãy xác minh qua một kênh khác.\\n3. Chặn và báo cáo tài khoản đáng ngờ trên nền tảng.\\n4. Nếu đã cung cấp thông tin hoặc phát sinh giao dịch, báo ngay cho cha mẹ/người giám hộ và ngân hàng hoặc đơn vị liên quan.\\n\\nĐừng gửi mật khẩu, mã OTP hay số tài khoản vào chatbot nhé.';
+ } else if(lower.includes('bắt nạt')||lower.includes('xúc phạm')||lower.includes('đe dọa')||lower.includes('quấy rối')){
+ reply='Bạn không cần tự xử lý một mình. Có thể làm theo các bước:\\n\\n1. Không đáp trả bằng lời lẽ xúc phạm hoặc phát tán nội dung riêng tư của người khác.\\n2. Lưu lại thông tin liên quan một cách an toàn (đường dẫn, thời gian, ảnh chụp màn hình nếu phù hợp).\\n3. Sử dụng chức năng chặn/báo cáo của nền tảng.\\n4. Chia sẻ với cha mẹ, giáo viên chủ nhiệm hoặc người lớn đáng tin cậy. Nếu có đe dọa an toàn ngoài đời, hãy tìm trợ giúp trực tiếp ngay.';
+ } else if(lower.includes('tin giả')||lower.includes('sai lệch')||lower.includes('kiểm chứng')||lower.includes('xuyên tạc')){
+ reply='Để đánh giá nội dung, hãy kiểm tra:\\n\\n1. Nguồn: Ai đăng? Có cơ quan/tác giả chịu trách nhiệm không?\\n2. Thời gian: Nội dung có cũ hoặc bị chia sẻ lại sai bối cảnh không?\\n3. Bằng chứng: Có tài liệu, dữ liệu hoặc trích dẫn kiểm tra được không?\\n4. Đối chiếu: Nguồn đáng tin cậy độc lập có xác nhận không?\\n5. Ngữ cảnh: Ảnh, video, câu trích dẫn có bị cắt ghép hoặc tách khỏi bối cảnh không?\\n\\nChưa đủ bằng chứng thì chưa nên chia sẻ. Không nên kết luận một quan điểm là sai lệch chỉ vì nó khác với ý kiến của mình.';
+ }
+ setTimeout(()=>addMsg(reply+'\\n\\n— Phản hồi minh họa của bản demo DTU SafeBot. Phiên bản này chưa kết nối mô hình AI.', 'bot'),250);
+}
 
 </script>
 </body>
